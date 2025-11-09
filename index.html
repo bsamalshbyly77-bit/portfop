@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mohammed Shawki Hotel | فندق محمد شوقي الفاخر</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --primary:#8B4513;        /* بني */
+  --accent:#D4AF37;         /* ذهبي */
+  --bg:#ffffff;
+  --text:#1a1a1a;
+  --muted:#666;
+  --glass: rgba(255,255,255,0.7);
+  --transition: 0.28s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  scroll-behavior:smooth;
+}
+
+/* container */
+.container{width:92%;max-width:1200px;margin:0 auto;padding:60px 0}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:120;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 4%;
+  background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(6px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+.logo{font-weight:700;font-size:1.4rem;color:var(--accent)}
+.logo span{color:var(--text);font-weight:600;margin-right:8px}
+.nav-links{display:flex;gap:18px;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-weight:600;opacity:0.95}
+.nav-links a:hover{color:var(--primary)}
+
+/* HERO / SLIDER */
+.header{
+  height:88vh;
+  position:relative;
+  display:block;
+  overflow:hidden;
+}
+.slider{position:absolute;inset:0}
+.slide{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1s ease-in-out, transform 0.9s ease;
+  transform:scale(1.02);
+}
+.slide.active{opacity:1;transform:scale(1)}
+.slide::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+}
+.slide-content{
+  position:absolute;top:50%;right:8%;transform:translateY(-50%);
+  color:#fff;z-index:6;max-width:620px;text-align:right;padding:20px;
+}
+.slide-content h1{font-size:2.6rem;margin-bottom:12px;text-shadow:0 6px 26px rgba(0,0,0,0.45)}
+.slide-content p{font-size:1.05rem;margin-bottom:16px;color:rgba(255,255,255,0.92)}
+.slide-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--primary);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700;transition:all var(--transition)}
+.btn:hover{transform:translateY(-4px);background:var(--accent);color:#111}
+
+/* slider dots */
+.slider-nav{position:absolute;bottom:26px;left:50%;transform:translateX(50%);display:flex;gap:10px;z-index:8}
+.slider-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.55);cursor:pointer;transition:transform .25s, background .25s}
+.slider-dot.active{background:var(--accent);transform:scale(1.25)}
+
+/* sections */
+.section-title{text-align:center;margin-bottom:26px}
+.section-title h2{font-size:1.9rem;color:var(--primary);margin-bottom:6px}
+.section-sub{color:var(--muted);margin-bottom:18px}
+
+/* services */
+.services{padding:70px 0;background:linear-gradient(180deg,#fff,#fbfbfb)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.service-card{background:#fff;border-radius:12px;padding:22px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.06);transition:transform var(--transition)}
+.service-card:hover{transform:translateY(-8px)}
+.service-icon{font-size:2.2rem;color:var(--accent);margin-bottom:12px}
+.service-card h3{color:var(--text);margin-bottom:10px}
+
+/* rooms */
+.rooms{padding:70px 0;background:linear-gradient(180deg,#f7f7f7,#fff)}
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.room-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.06);transition:transform .28s}
+.room-card:hover{transform:translateY(-8px)}
+.room-img img{width:100%;height:220px;object-fit:cover;display:block}
+.room-info{padding:16px}
+.room-info h3{color:var(--accent);margin-bottom:8px}
+.room-price{color:var(--primary);font-weight:700;margin-bottom:10px}
+.room-features{display:flex;flex-wrap:wrap;gap:8px}
+
+/* booking modal */
+.booking-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;padding:20px}
+.booking-form{background:linear-gradient(180deg,#fff,#fbfbfb);width:100%;max-width:520px;border-radius:12px;padding:22px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.close-btn{position:absolute;left:18px;top:14px;font-size:20px;cursor:pointer;color:var(--primary)}
+.booking-form h3{text-align:center;color:var(--primary);margin-bottom:12px}
+.booking-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.booking-row .full{grid-column:1/-1}
+.booking-form input, .booking-form select, .booking-form textarea{
+  width:100%;padding:10px;border:1px solid #e5e5e5;border-radius:8px;font-size:0.95rem
+}
+.booking-submit{display:flex;justify-content:center;margin-top:8px}
+
+/* contact */
+.contact{padding:70px 0;background:linear-gradient(180deg,#fff,#fafafa)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.contact-card{background:linear-gradient(180deg,#fff,#fff);padding:20px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.04)}
+.contact-list p{margin-bottom:10px;color:var(--muted)}
+.contact-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.cta-link{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--glass);text-decoration:none;color:var(--text);font-weight:700;border:1px solid rgba(0,0,0,0.04)}
+.cta-link i{font-size:1.05rem;color:var(--primary)}
+
+/* footer */
+footer{background:var(--text);color:#fff;padding:36px 0}
+.footer-inner{width:92%;max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+.footer-block{min-width:220px}
+.footer-block h4{color:var(--accent);margin-bottom:10px}
+.footer-links a{color:#e6e6e6;text-decoration:none;display:block;margin-bottom:8px}
+.social-links{display:flex;gap:10px;margin-top:8px}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(255,255,255,0.06);border-radius:50%;color:#fff;text-decoration:none}
+.copyright{color:#cfcfcf;text-align:center;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);font-size:0.95rem;margin-top:18px}
+
+/* responsive */
+@media (max-width:900px){
+  .slide-content{right:6%;left:6%;text-align:center}
+  .booking-row{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .nav-links{display:none}
+  .logo{font-size:1.1rem}
+  .slide-content h1{font-size:1.6rem}
+  .slide-content p{font-size:0.95rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar" role="banner" aria-label="Navigation">
+  <div class="logo"><span>Mohammed</span> Shawki Hotel</div>
+  <nav>
+    <ul class="nav-links" role="menubar" aria-label="القائمة">
+      <li role="none"><a role="menuitem" href="#services">خدماتنا</a></li>
+      <li role="none"><a role="menuitem" href="#rooms">الغرف</a></li>
+      <li role="none"><a role="menuitem" href="#contact">اتصل بنا</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO / SLIDER -->
+<section class="header" aria-label="الهيدر">
+  <div class="slider" id="slider">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80')">
+      <div class="slide-content">
+        <h1>مرحباً بكم في فندق Mohammed Shawki الفاخر</h1>
+        <p>تجربة إقامة راقية — راحة، فخامة وخدمة مميزة في قلب المدينة.</p>
+        <div class="slide-actions">
+          <a href="#" class="btn open-booking">احجز الآن</a>
+          <a href="#rooms" class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.18)">استعرض الغرف</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=80')">
+      <div class="slide-content">
+        <h1>غرف أنيقة وتصاميم عصرية</h1>
+        <p>غرف مُجهزة بأحدث التجهيزات وإطلالات خلابة لضمان راحتكم.</p>
+        <div class="slide-actions">
+          <a href="#" class="btn open-booking">احجز الآن</a>
+          <a href="#services" class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.18)">اكتشف الخدمات</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80')">
+      <div class="slide-content">
+        <h1>مرافق وخدمات متكاملة</h1>
+        <p>منتجع صحي، مسبح داخلي، ومطاعم تقدم أشهى الأطباق.</p>
+        <div class="slide-actions">
+          <a href="#" class="btn open-booking">احجز الآن</a>
+          <a href="#contact" class="btn" style="background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.18)">اتصل بنا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-nav" aria-hidden="true">
+      <div class="slider-dot active" data-index="0"></div>
+      <div class="slider-dot" data-index="1"></div>
+      <div class="slider-dot" data-index="2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="services-title">خدماتنا الفاخرة</h2>
+      <p class="section-sub">نوفر مجموعة من الخدمات لتجعل إقامتك مريحة ولا تُنسى.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" aria-hidden="false">
+        <div class="service-icon"><i class="fas fa-concierge-bell"></i></div>
+        <h3>خدمة كونسيارج 24/7</h3>
+        <p>فريقنا متاح لمساعدتك في حجوزات المطاعم، الجولات وخدمات النقل.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-spa"></i></div>
+        <h3>منتجع صحي فاخر</h3>
+        <p>علاجات ومساج احترافية تمنحك الاسترخاء الكامل.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-swimming-pool"></i></div>
+        <h3>مسبح داخلي</h3>
+        <p>مسبح مُدفأ ومجهز بخدمات المرطبات ومدرب سباحة عند الطلب.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-wifi"></i></div>
+        <h3>واي فاي فائق السرعة</h3>
+        <p>اتصال مجاني وسريع في كافة أرجاء الفندق.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-car"></i></div>
+        <h3>خدمة نقل فاخرة</h3>
+        <p>استقبال من وإلى المطار بسيارات مريحة وسائقين محترفين.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-utensils"></i></div>
+        <h3>مطاعم راقية</h3>
+        <p>قوائم طعام عالمية ومأكولات محلية بإشراف شيفات محترفين.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="rooms" aria-labelledby="rooms-title">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="rooms-title">غرفنا الفاخرة</h2>
+      <p class="section-sub">اختر ما يناسبك من خياراتنا المتنوعة — ديلوكس، تنفيذي، وجناح ملكي.</p>
+    </div>
+
+    <div class="rooms-grid">
+      <article class="room-card" aria-labelledby="room1">
+        <div class="room-img"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="غرفة ديلوكس"></div>
+        <div class="room-info">
+          <h3 id="room1">غرفة ديلوكس</h3>
+          <p>غرفة أنيقة بمساحة مريحة مع إطلالة جميلة ومرافق حديثة.</p>
+          <div class="room-price">السعر: <strong>250$</strong> / الليلة</div>
+          <div class="room-features">
+            <span class="room-feature">سرير مزدوج</span>
+            <span class="room-feature">واي فاي مجاني</span>
+            <span class="room-feature">تلفاز ذكي</span>
+          </div>
+          <div style="margin-top:12px;"><a href="#" class="btn open-booking">احجز الآن</a></div>
+        </div>
+      </article>
+
+      <article class="room-card" aria-labelledby="room2">
+        <div class="room-img"><img src="https://images.unsplash.com/photo-1501117716987-c8e1ecb21055?auto=format&fit=crop&w=900&q=80" alt="جناح تنفيذي"></div>
+        <div class="room-info">
+          <h3 id="room2">جناح تنفيذي</h3>
+          <p>جناح واسع مع غرفة جلوس منفصلة، مثالي للعمل والإقامة المريحة.</p>
+          <div class="room-price">السعر: <strong>400$</strong> / الليلة</div>
+          <div class="room-features">
+            <span class="room-feature">غرفة معيشة</span>
+            <span class="room-feature">خدمة إفطار</span>
+            <span class="room-feature">ميني بار</span>
+          </div>
+          <div style="margin-top:12px;"><a href="#" class="btn open-booking">احجز الآن</a></div>
+        </div>
+      </article>
+
+      <article class="room-card" aria-labelledby="room3">
+        <div class="room-img"><img src="https://images.unsplash.com/photo-1505691723518-36a80b2b6e12?auto=format&fit=crop&w=900&q=80" alt="الجناح الملكي"></div>
+        <div class="room-info">
+          <h3 id="room3">الجناح الملكي</h3>
+          <p>أقصى درجات الفخامة مع جاكوزي خاص وخدمة شخصية على مدار الساعة.</p>
+          <div class="room-price">السعر: <strong>650$</strong> / الليلة</div>
+          <div class="room-features">
+            <span class="room-feature">جاكوزي</span>
+            <span class="room-feature">خدمة خاصة</span>
+            <span class="room-feature">إطلالة بانورامية</span>
+          </div>
+          <div style="margin-top:12px;"><a href="#" class="btn open-booking">احجز الآن</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section-title">
+      <h2 id="contact-title">اتصل بنا</h2>
+      <p class="section-sub">نحن هنا لمساعدتك — احجز الآن أو تواصل معنا عبر أي وسيلة تفضلها.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="contact-card">
+        <h3>تفاصيل الاتصال</h3>
+        <div class="contact-list">
+          <p><strong>الاسم:</strong> Mohammed Shawki</p>
+          <p><strong>الهاتف:</strong>
+            <!-- direct call -->
+            <a class="cta-link" href="tel:+967777683924" title="اتصل الآن">
+              <i class="fas fa-phone"></i> اتصل: 777683924
+            </a>
+          </p>
+          <p><strong>واتساب:</strong>
+            <a class="cta-link" href="https://wa.me/967777683924" target="_blank" rel="noopener noreferrer" title="افتح واتساب">
+              <i class="fab fa-whatsapp"></i> دردشة على واتساب
+            </a>
+          </p>
+          <p><strong>البريد الإلكتروني:</strong>
+            <a class="cta-link" href="mailto:6mohamdohs@gmail.com" title="أرسل بريدًا">
+              <i class="fas fa-envelope"></i> 6mohamdohs@gmail.com
+            </a>
+          </p>
+          <p><strong>العنوان:</strong> وسط المدينة (يمكن تعديل العنوان لاحقًا)</p>
+        </div>
+
+        <div style="margin-top:10px">
+          <a class="cta-link" href="#" id="openBookingFromContact"><i class="fas fa-calendar-check"></i> حجز غرفة</a>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="contact-card">
+        <h3>أرسل لنا رسالة</h3>
+        <form id="contactForm" onsubmit="return false;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input type="text" id="cname" placeholder="الاسم الكامل" required />
+            <input type="tel" id="cphone" placeholder="رقم الهاتف" required />
+          </div>
+          <input type="email" id="cemail" placeholder="البريد الإلكتروني" required style="margin-top:10px" />
+          <textarea id="cmessage" rows="5" placeholder="رسالتك..." style="margin-top:10px"></textarea>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn" id="sendMsg">أرسل الرسالة</button>
+            <a class="cta-link" href="mailto:6mohamdohs@gmail.com"><i class="fas fa-envelope"></i> إرسال عبر البريد</a>
+          </div>
+          <p id="contactResult" style="color:var(--primary);margin-top:12px;display:none"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div class="booking-modal" id="bookingModal" aria-hidden="true">
+  <div class="booking-form" role="dialog" aria-modal="true" aria-label="نموذج الحجز">
+    <span class="close-btn" id="closeBooking" title="إغلاق">&times;</span>
+    <h3>احجز غرفتك الآن</h3>
+
+    <form id="bookingForm" onsubmit="return false;">
+      <div class="booking-row">
+        <input type="text" id="bname" placeholder="الاسم الكامل" required />
+        <input type="tel" id="bphone" placeholder="رقم الهاتف" required />
+      </div>
+
+      <div class="booking-row">
+        <select id="broom" required>
+          <option value="">اختر نوع الغرفة</option>
+          <option value="Deluxe">ديلوكس</option>
+          <option value="Executive">تنفيذي</option>
+          <option value="Royal">ملكي</option>
+        </select>
+        <input type="number" id="badults" placeholder="عدد النزلاء" min="1" value="1" required />
+      </div>
+
+      <div class="booking-row">
+        <input class="full" type="date" id="bfrom" required />
+        <input class="full" type="date" id="bto" required />
+      </div>
+
+      <div style="margin-top:10px">
+        <textarea id="bnotes" rows="3" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+      </div>
+
+      <div class="booking-submit">
+        <button class="btn" id="confirmBooking">تأكيد الحجز</button>
+      </div>
+
+      <p id="bookingResult" style="color:var(--primary);margin-top:10px;display:none"></p>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner" role="contentinfo">
+    <div class="footer-block">
+      <h4>عن الفندق</h4>
+      <p>Mohammed Shawki Hotel يقدم تجربة ضيافة راقية بمعايير عالمية وخدمة شخصية.</p>
+    </div>
+
+    <div class="footer-block">
+      <h4>روابط سريعة</h4>
+      <div class="footer-links">
+        <a href="#services">خدماتنا</a>
+        <a href="#rooms">الغرف</a>
+        <a href="#contact">اتصل بنا</a>
+      </div>
+    </div>
+
+    <div class="footer-block">
+      <h4>تواصل معنا</h4>
+      <div class="social-links">
+        <a href="https://wa.me/967777683924" target="_blank" rel="noopener noreferrer" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:6mohamdohs@gmail.com" title="بريد إلكتروني"><i class="fas fa-envelope"></i></a>
+        <a href="#" title="انستغرام"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+      </div>
+      <p style="margin-top:10px;color:#ddd">الهاتف: <a href="tel:+967777683924" style="color:#fff;text-decoration:underline">777683924</a></p>
+    </div>
+  </div>
+
+  <div class="container copyright">
+    © 2025 Mohammed Shawki Hotel — جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+/* === Slider logic === */
+(function(){
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.slider-dot');
+  let idx = 0;
+  const show = (i)=>{
+    slides.forEach(s=>s.classList.remove('active'));
+    dots.forEach(d=>d.classList.remove('active'));
+    slides[i].classList.add('active');
+    dots[i].classList.add('active');
+  };
+  dots.forEach(d=>{
+    d.addEventListener('click', e=>{
+      idx = Number(e.currentTarget.dataset.index);
+      show(idx);
+    });
+  });
+  // auto rotate
+  let auto = setInterval(()=>{ idx = (idx+1)%slides.length; show(idx); }, 5000);
+
+  // pause on hover
+  const slider = document.getElementById('slider');
+  slider.addEventListener('mouseenter', ()
